@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}About - CV Analyzer AI{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h2 class="display-5 fw-bold text-center mb-5">About CV Analyzer AI</h2>
+            
+            <div class="card mb-4">
+                <div class="card-body p-5">
+                    <h4><i class="fas fa-brain text-primary"></i> What is CV Analyzer AI?</h4>
+                    <p class="lead">
+                        CV Analyzer AI is an intelligent application that leverages advanced artificial intelligence 
+                        to analyze resumes and provide comprehensive insights about skills, job matching, and career recommendations.
+                    </p>
+                    
+                    <p>
+                        Built with state-of-the-art technology including Llama 3.2 for natural language understanding 
+                        and comprehensive IT job datasets from HuggingFace, our system provides accurate and actionable 
+                        feedback to help professionals improve their careers.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body p-5">
+                    <h4><i class="fas fa-cogs text-success"></i> How It Works</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ol class="list-group list-group-numbered">
+                                <li class="list-group-item">
+                                    <strong>Document Processing</strong><br>
+                                    <small class="text-muted">Extract text from PDF/DOCX files using advanced parsing</small>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>AI Analysis</strong><br>
+                                    <small class="text-muted">Llama 3.2 analyzes content and extracts skills</small>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Skill Matching</strong><br>
+                                    <small class="text-muted">Compare skills against comprehensive job datasets</small>
+                                </li>
+                                <li class="list-group-item">
+                                    <strong>Recommendations</strong><br>
+                                    <small class="text-muted">Generate personalized career and skill recommendations</small>
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="col-md-6">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'><rect fill='%23f8f9fa' width='300' height='200'/><text x='150' y='100' text-anchor='middle' fill='%236c757d'>AI Analysis Flow</text></svg>" 
+                                 class="img-fluid rounded" alt="Analysis Flow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body p-5">
+                    <h4><i class="fas fa-database text-info"></i> Technology Stack</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>AI & Machine Learning</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-robot text-primary"></i> <strong>Llama 3.2</strong> - Language model for text analysis</li>
+                                <li><i class="fas fa-language text-success"></i> <strong>spaCy</strong> - Natural language processing</li>
+                                <li><i class="fas fa-brain text-warning"></i> <strong>Transformers</strong> - Deep learning models</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Data & Processing</h6>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-database text-info"></i> <strong>HuggingFace Dataset</strong> - IT job roles database</li>
+                                <li><i class="fas fa-file-pdf text-danger"></i> <strong>PyPDF2/pdfplumber</strong> - PDF processing</li>
+                                <li><i class="fas fa-code text-dark"></i> <strong>Flask</strong> - Web framework</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if stats %}
+            <div class="card mb-4">
+                <div class="card-body p-5">
+                    <h4><i class="fas fa-chart-bar text-warning"></i> Dataset Statistics</h4>
+                    
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="p-3">
+                                <h3 class="text-primary">{{ stats.total_skills or 'N/A' }}</h3>
+                                <p class="mb-0">Skills in Database</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3">
+                                <h3 class="text-success">{{ stats.total_job_roles or 'N/A' }}</h3>
+                                <p class="mb-0">Job Roles</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3">
+                                <h3 class="text-info">{{ stats.total_certifications or 'N/A' }}</h3>
+                                <p class="mb-0">Certifications</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="p-3">
+                                <h3 class="text-warning">{{ stats.skill_categories|length or 'N/A' }}</h3>
+                                <p class="mb-0">Skill Categories</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="card mb-4">
+                <div class="card-body p-5">
+                    <h4><i class="fas fa-shield-alt text-danger"></i> Privacy & Security</h4>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-lock"></i> Your Privacy is Protected</h6>
+                        <ul class="mb-0">
+                            <li>Uploaded files are processed locally and not stored permanently</li>
+                            <li>No personal data is shared with third parties</li>
+                            <li>Analysis results are generated in real-time</li>
+                            <li>All processing happens on secure servers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body p-5 text-center">
+                    <h4><i class="fas fa-rocket text-primary"></i> Ready to Get Started?</h4>
+                    <p class="lead">Upload your CV and discover insights that can accelerate your career!</p>
+                    
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{{ url_for('upload_file') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-upload"></i> Analyze My CV
+                        </a>
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

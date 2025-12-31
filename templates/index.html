@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-brain"></i> AI-Powered CV Analyzer
+                </h1>
+                <p class="lead mb-4">
+                    Upload your CV and get intelligent analysis powered by Llama 3.2 and comprehensive IT job datasets. 
+                    Get skill matching, job recommendations, and quality assessments in seconds.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{{ url_for('upload_file') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-upload"></i> Analyze My CV
+                    </a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle"></i> Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-file-alt" style="font-size: 10rem; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">Powerful CV Analysis Features</h2>
+                <p class="lead text-muted">Advanced AI technology meets comprehensive job market insights</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Skill Extraction</h5>
+                        <p class="card-text">AI-powered extraction of technical skills, certifications, and competencies from your CV.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Job Matching</h5>
+                        <p class="card-text">Match your skills against thousands of IT job roles with detailed compatibility scores.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Quality Assessment</h5>
+                        <p class="card-text">Get detailed feedback on CV structure, content quality, and improvement suggestions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-3">
+                <div class="card feature-card h-100 text-center p-4">
+                    <div class="card-body">
+                        <i class="fas fa-lightbulb fa-3x text-info mb-3"></i>
+                        <h5 class="card-title">Smart Recommendations</h5>
+                        <p class="card-text">Receive personalized skill and career recommendations based on your profile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="display-6 fw-bold">Powered by Advanced AI</h2>
+                <p class="lead text-muted">Built with cutting-edge technology for accurate analysis</p>
+            </div>
+        </div>
+        
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="fas fa-robot fa-2x text-primary mb-3"></i>
+                    <h5>Llama 3.2</h5>
+                    <p class="text-muted">Advanced language model for intelligent text analysis and skill extraction</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="fas fa-database fa-2x text-success mb-3"></i>
+                    <h5>HuggingFace Dataset</h5>
+                    <p class="text-muted">Comprehensive IT job roles and skills database for accurate matching</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="p-4">
+                    <i class="fas fa-language fa-2x text-info mb-3"></i>
+                    <h5>spaCy NLP</h5>
+                    <p class="text-muted">Advanced natural language processing for document understanding</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5">
+    <div class="container text-center">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="display-6 fw-bold mb-4">Ready to Analyze Your CV?</h2>
+                <p class="lead mb-4">
+                    Join thousands of professionals who have improved their careers with our AI-powered CV analysis. 
+                    Upload your CV now and discover your potential!
+                </p>
+                <a href="{{ url_for('upload_file') }}" class="btn btn-primary btn-lg px-5">
+                    <i class="fas fa-rocket"></i> Get Started Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

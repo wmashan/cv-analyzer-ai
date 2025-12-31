@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - CV Analyzer AI{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="fas fa-chart-line"></i> CV Analysis Results</h2>
+                <div>
+                    <button onclick="window.print()" class="btn btn-outline-primary">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <a href="{{ url_for('upload_file') }}" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Analyze Another CV
+                    </a>
+                </div>
+            </div>
+            <p class="text-muted">Analysis completed for: <strong>{{ filename }}</strong></p>
+        </div>
+    </div>
+
+    {% if results.success %}
+    
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center border-primary">
+                <div class="card-body">
+                    <h4 class="text-primary">{{ results.skills.total_skills_found }}</h4>
+                    <p class="mb-0">Skills Identified</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-success">
+                <div class="card-body">
+                    <h4 class="text-success">{{ results.job_matches|length }}</h4>
+                    <p class="mb-0">Job Matches Found</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-warning">
+                <div class="card-body">
+                    {% if results.quality_analysis.score %}
+                        <h4 class="text-warning">{{ results.quality_analysis.score }}/10</h4>
+                        <p class="mb-0">Quality Score</p>
+                    {% else %}
+                        <h4 class="text-muted">N/A</h4>
+                        <p class="mb-0">Quality Score</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center border-info">
+                <div class="card-body">
+                    <h4 class="text-info">{{ (results.extracted_text_length / 1000)|round(1) }}k</h4>
+                    <p class="mb-0">Characters Processed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills Analysis -->
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cogs"></i> Extracted Skills</h5>
+                </div>
+                <div class="card-body">
+                    {% if results.skills.categorized_skills %}
+                        {% for category, skills in results.skills.categorized_skills.items() %}
+                            {% if skills %}
+                                <h6 class="text-primary">{{ category }}</h6>
+                                <div class="mb-3">
+                                    {% for skill in skills %}
+                                        <span class="badge bg-light text-dark border me-1 mb-1">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No categorized skills found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-user"></i> Contact Information</h5>
+                </div>
+                <div class="card-body">
+                    {% if results.contact_info %}
+                        {% if results.contact_info.email %}
+                            <p><i class="fas fa-envelope text-primary"></i> {{ results.contact_info.email }}</p>
+                        {% endif %}
+                        {% if results.contact_info.phone %}
+                            <p><i class="fas fa-phone text-success"></i> {{ results.contact_info.phone }}</p>
+                        {% endif %}
+                        {% if results.contact_info.linkedin %}
+                            <p><i class="fab fa-linkedin text-info"></i> {{ results.contact_info.linkedin }}</p>
+                        {% endif %}
+                        {% if results.contact_info.github %}
+                            <p><i class="fab fa-github text-dark"></i> {{ results.contact_info.github }}</p>
+                        {% endif %}
+                    {% endif %}
+                    
+                    {% if results.recommendations.missing_contact_info %}
+                        <div class="alert alert-warning alert-sm">
+                            <strong>Missing:</strong> {{ results.recommendations.missing_contact_info | join(', ') }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Matching Results -->
+    {% if results.job_matches %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5><i class="fas fa-briefcase"></i> Job Role Matches</h5>
+        </div>
+        <div class="card-body">
+            {% for match in results.job_matches[:5] %}
+                <div class="row border-bottom pb-3 mb-3">
+                    <div class="col-md-8">
+                        <h6 class="mb-1">{{ match.role }}</h6>
+                        <p class="text-muted small mb-2">{{ match.description[:200] }}{% if match.description|length > 200 %}...{% endif %}</p>
+                        <div class="mb-2">
+                            <span class="badge bg-success me-2">{{ (match.match_percentage * 100)|round(1) }}% Match</span>
+                            {% if match.experience_level %}
+                                <span class="badge bg-info">{{ match.experience_level }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        {% if match.matching_skills %}
+                            <div class="mb-1">
+                                <small class="text-muted">Matching skills:</small>
+                                {% for skill in match.matching_skills[:5] %}
+                                    <span class="badge bg-light text-success border-success me-1">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        
+                        {% if match.missing_skills %}
+                            <div>
+                                <small class="text-muted">Skills to develop:</small>
+                                {% for skill in match.missing_skills[:5] %}
+                                    <span class="badge bg-light text-warning border-warning me-1">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4">
+                        <div class="progress mb-2">
+                            <div class="progress-bar bg-success" style="width: {{ (match.match_percentage * 100)|round(1) }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ (match.match_percentage * 100)|round(1) }}% compatibility</small>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Target Role Analysis -->
+    {% if results.target_role_analysis %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5><i class="fas fa-target"></i> Target Role Analysis: {{ results.target_role_analysis.role }}</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>Skill Match Score</h6>
+                    <div class="progress mb-3">
+                        <div class="progress-bar" style="width: {{ results.target_role_analysis.skill_match.score }}%">
+                            {{ results.target_role_analysis.skill_match.score }}%
+                        </div>
+                    </div>
+                    
+                    <h6 class="text-success">Skills You Have</h6>
+                    <div class="mb-3">
+                        {% for skill in results.target_role_analysis.skill_match.matched %}
+                            <span class="badge bg-success me-1 mb-1">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h6 class="text-warning">Skills to Develop</h6>
+                    <div class="mb-3">
+                        {% for skill in results.target_role_analysis.skill_match.missing %}
+                            <span class="badge bg-warning me-1 mb-1">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    {% if results.target_role_analysis.recommendations %}
+                        <h6 class="text-info">Recommendations</h6>
+                        <ul class="list-unstyled">
+                            {% for rec in results.target_role_analysis.recommendations[:5] %}
+                                <li><small><i class="fas fa-arrow-right text-info"></i> {{ rec }}</small></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- CV Quality Analysis -->
+    {% if results.quality_analysis and results.quality_analysis.score %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5><i class="fas fa-star"></i> CV Quality Assessment</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <h2 class="{% if results.quality_analysis.score >= 8 %}text-success{% elif results.quality_analysis.score >= 6 %}text-warning{% else %}text-danger{% endif %}">
+                            {{ results.quality_analysis.score }}/10
+                        </h2>
+                        <p class="text-muted">Overall Quality</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    {% if results.quality_analysis.strengths %}
+                        <h6 class="text-success">Strengths</h6>
+                        <ul class="small">
+                            {% for strength in results.quality_analysis.strengths %}
+                                <li>{{ strength }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-4">
+                    {% if results.quality_analysis.suggestions %}
+                        <h6 class="text-info">Improvement Suggestions</h6>
+                        <ul class="small">
+                            {% for suggestion in results.quality_analysis.suggestions %}
+                                <li>{{ suggestion }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recommendations -->
+    {% if results.recommendations %}
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="fas fa-lightbulb"></i> Recommendations</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% if results.recommendations.job_roles %}
+                <div class="col-md-6">
+                    <h6>Suitable Job Roles</h6>
+                    <ul class="list-group list-group-flush">
+                        {% for role in results.recommendations.job_roles %}
+                            <li class="list-group-item">{{ role }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                {% if results.recommendations.skill_recommendations %}
+                <div class="col-md-6">
+                    <h6>Skills to Consider Learning</h6>
+                    <div>
+                        {% for skill in results.recommendations.skill_recommendations %}
+                            <span class="badge bg-light text-primary border-primary me-1 mb-1">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- Error Message -->
+    <div class="alert alert-danger">
+        <h5><i class="fas fa-exclamation-triangle"></i> Analysis Failed</h5>
+        <p class="mb-0">{{ results.error or "Unknown error occurred during analysis." }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
